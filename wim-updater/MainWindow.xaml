@@ -8,8 +8,13 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Width="600"
     Height="350"
+    MinWidth="500"
+    MinHeight="300"
+    MaxWidth="700"
+    MaxHeight="400"
     AllowsTransparency="True"
     Background=" #2c2f33"
+    ResizeMode="CanResizeWithGrip"
     WindowStyle="None"
     mc:Ignorable="d">
     <StackPanel>
