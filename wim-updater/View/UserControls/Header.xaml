@@ -9,7 +9,10 @@
     d:DesignWidth="600"
     mc:Ignorable="d">
     <Grid>
-        <Border Height="30" Background="#1e2124">
+        <Border
+            Height="30"
+            Background="#1e2124"
+            MouseLeftButtonDown="Border_MouseLeftButtonDown">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition />
@@ -17,7 +20,7 @@
                 </Grid.ColumnDefinitions>
 
                 <TextBlock
-                    Margin="5,0,0,0"
+                    Margin="10,0,0,0"
                     VerticalAlignment="Center"
                     FontFamily="Verdana"
                     FontSize="12"
@@ -34,6 +37,7 @@
                         Height="30"
                         Background="#1e2124"
                         BorderThickness="0"
+                        Click="MinimizeButton_Click"
                         Content="➖"
                         Foreground="#99aab5" />
                     <Button
@@ -42,6 +46,7 @@
                         Height="30"
                         Background="#1e2124"
                         BorderThickness="0"
+                        Click="ExitButton_Click"
                         Content="❌"
                         Foreground="#99aab5" />
                 </StackPanel>
