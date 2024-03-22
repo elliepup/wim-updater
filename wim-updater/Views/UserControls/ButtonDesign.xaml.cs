@@ -35,6 +35,19 @@ namespace wim_updater.Views.UserControls
 
 
 
+        public int ButtonWidth
+        {
+            get { return (int)GetValue(ButtonWidthProperty); }
+            set { SetValue(ButtonWidthProperty, value); }
+        }
+
+        // Using a DependencyProperty as the backing store for ButtonWidth.  This enables animation, styling, binding, etc...
+        public static readonly DependencyProperty ButtonWidthProperty =
+            DependencyProperty.Register("ButtonWidth", typeof(int), typeof(ButtonDesign), new PropertyMetadata(100));
+
+
+
+
         public Brush Color
         {
             get { return (Brush)GetValue(ColorProperty); }

@@ -11,10 +11,11 @@
     mc:Ignorable="d">
     <Grid>
         <Button
+            Width="{Binding ButtonWidth, ElementName=root}"
             Height="30"
+            Background="{Binding Color, ElementName=root}"
             BorderThickness="0"
             Content="{Binding Text, ElementName=root}"
-            Background="{Binding Color, ElementName=root}"
             FontFamily="Verdana"
             Foreground="White" />
     </Grid>

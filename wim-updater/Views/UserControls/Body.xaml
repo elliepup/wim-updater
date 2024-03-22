@@ -4,9 +4,46 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:usercontrols="clr-namespace:wim_updater.Views.UserControls"
     d:DesignHeight="320"
     d:DesignWidth="600"
     mc:Ignorable="d">
 
-    <Border Margin="5,5,5,5" />
+    <Border Margin="5,5,5,5">
+        <StackPanel>
+            <usercontrols:TextBlockDesign Text="Select .wim file" />
+            <Grid Margin="0,5,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="30" />
+                </Grid.ColumnDefinitions>
+                <usercontrols:ButtonDesign Text="Browse" />
+                <Rectangle Grid.Column="1" Fill="#424549" />
+                <usercontrols:TextBlockDesign
+                    Grid.Column="1"
+                    Margin="5,0,0,0"
+                    Text="No WIM file selected" />
+                <usercontrols:ButtonDesign
+                    Grid.Column="2"
+                    ButtonWidth="30"
+                    Text="❌"
+                    Color="Red" />
+            </Grid>
+            <usercontrols:TextBlockDesign Padding="0,10,0,5"  Text="Select .msu files" />
+            <StackPanel Orientation="Horizontal">
+                <usercontrols:ButtonDesign Text="Add" Margin="0,0,5,0"/>
+                <usercontrols:ButtonDesign Text="Remove" Color="Red" />
+            </StackPanel>
+
+            <ListBox Margin="0,5,0,5"
+                     Background="#23272a"
+                     Height="100"
+                     BorderThickness="0"
+                     />
+            <usercontrols:ButtonDesign Text="Update" HorizontalAlignment="Left" />
+        </StackPanel>
+
+
+    </Border>
 </UserControl>
