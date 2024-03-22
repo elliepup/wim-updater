@@ -33,6 +33,19 @@ namespace wim_updater.Views.UserControls
         public static readonly DependencyProperty TextProperty =
             DependencyProperty.Register("Text", typeof(string), typeof(ButtonDesign), new PropertyMetadata(string.Empty));
 
+
+
+        public Brush Color
+        {
+            get { return (Brush)GetValue(ColorProperty); }
+            set { SetValue(ColorProperty, value); }
+        }
+
+        // Using a DependencyProperty as the backing store for Color.  This enables animation, styling, binding, etc...
+        public static readonly DependencyProperty ColorProperty =
+            DependencyProperty.Register("Color", typeof(Brush), typeof(ButtonDesign), new PropertyMetadata(new SolidColorBrush((Color)ColorConverter.ConvertFromString("#7289da"))));
+
+
         public ButtonDesign()
         {
             InitializeComponent();
