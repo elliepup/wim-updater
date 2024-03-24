@@ -28,7 +28,7 @@
                 <usercontrols:TextBlockDesign
                     Grid.Column="1"
                     Margin="5,0,0,0"
-                    Text="{Binding FileName, Mode=OneWay}" />
+                    Text="{Binding WimFileName, Mode=OneWay}" />
                 <usercontrols:ButtonDesign
                     Grid.Column="2"
                     ButtonWidth="30"
