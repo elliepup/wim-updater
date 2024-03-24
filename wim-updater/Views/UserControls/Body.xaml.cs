@@ -12,4 +12,9 @@ public partial class Body
     {
         InitializeComponent();
     }
+
+    private void UIElement_OnTextInput(object sender, TextCompositionEventArgs e)
+    {
+        throw new NotImplementedException();
+    }
 }

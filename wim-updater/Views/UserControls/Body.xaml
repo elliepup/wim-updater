@@ -1,5 +1,6 @@
 ﻿<UserControl
     x:Class="wim_updater.Views.UserControls.Body"
+    xmlns:vm="clr-namespace:wim_updater.ViewModels"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -8,6 +9,10 @@
     d:DesignHeight="320"
     d:DesignWidth="600"
     mc:Ignorable="d">
+    
+    <UserControl.DataContext>
+        <vm:BodyViewModel />
+    </UserControl.DataContext>
 
     <Border Margin="5,5,5,5">
         <StackPanel>
@@ -23,12 +28,12 @@
                 <usercontrols:TextBlockDesign
                     Grid.Column="1"
                     Margin="5,0,0,0"
-                    Text="No WIM file selected" />
+                    Text="{Binding FileName, Mode=OneWay}" />
                 <usercontrols:ButtonDesign
                     Grid.Column="2"
                     ButtonWidth="30"
                     Text="❌"
-                    Color="Red" />
+                    Color="Red"/>
             </Grid>
             <usercontrols:TextBlockDesign Padding="0,10,0,5"  Text="Select .msu files" />
             <StackPanel Orientation="Horizontal">

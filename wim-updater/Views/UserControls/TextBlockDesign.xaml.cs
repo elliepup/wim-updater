@@ -1,5 +1,4 @@
 ﻿using System.Windows;
-using System.Windows.Controls;
 
 
 namespace wim_updater.Views.UserControls
@@ -7,17 +6,17 @@ namespace wim_updater.Views.UserControls
     /// <summary>
     /// Interaction logic for TextBlockDesign.xaml
     /// </summary>
-    public partial class TextBlockDesign : UserControl
+    public partial class TextBlockDesign
     {
         public string Text
         {
-            get { return (string)GetValue(TextProperty); }
-            set { SetValue(TextProperty, value); }
+            get => (string)GetValue(TextProperty);
+            set => SetValue(TextProperty, value);
         }
 
         // Using a DependencyProperty as the backing store for Text.  This enables animation, styling, binding, etc...
         public static readonly DependencyProperty TextProperty =
-            DependencyProperty.Register("Text", typeof(string), typeof(TextBlockDesign), new PropertyMetadata(string.Empty));
+            DependencyProperty.Register(nameof(Text), typeof(string), typeof(TextBlockDesign), new PropertyMetadata(string.Empty));
 
 
         public TextBlockDesign()
