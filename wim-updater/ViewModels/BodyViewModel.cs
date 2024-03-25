@@ -82,10 +82,10 @@ public class BodyViewModel : ViewModel
 
     private void AddMsuFilesExecute()
     {
-        //var newFiles = FileManager.SelectFiles("MSU Files (*.msu)|*.msu")
-        //    .Select(file => new MsuFile { FilePath = file, FileSize = new FileInfo(file).Length });
-        var newFiles = FileManager.SelectFiles("All Files (*.*)|*.*")
-            .Select(file => new MsuFile { FilePath = file, FileSize = new FileInfo(file).Length });
+        var newFiles = FileManager.SelectFiles("MSU Files (*.msu)|*.msu")
+            .Select(file => new MsuFile 
+                { FilePath = file, FileSize = FileManager.BytesToString(new FileInfo(file).Length)});
+        
         MsuFileCollection = new ObservableCollection<MsuFile>(newFiles);
     }
     
