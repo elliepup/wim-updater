@@ -20,7 +20,8 @@ public static class WimManager
                 .ForEach(msuPath 
                     => DismApi.AddPackage(session, msuPath, true, true));
             
-            // TODO: not sure what else we need to do here
+            // TODO: not sure what else we need to do here, also not sure if this works since I have no WIM files
+            // but I'm assuming this is the correct way to do it based off the documentation
             return true;
         }
         catch (Exception)

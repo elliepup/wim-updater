@@ -9,7 +9,7 @@ public static class FileManager
         var dialog = new OpenFileDialog
         { 
             Filter = filter,
-            Title = "Select one file"
+            Title = Resources.MessageFileSelectOneFile
         };
         dialog.ShowDialog();
         return dialog.FileName;
@@ -20,7 +20,7 @@ public static class FileManager
         var dialog = new OpenFileDialog
         { 
             Filter = filter,
-            Title = "Select multiple files",
+            Title = Resources.MessageFileSelectManyFiles,
             Multiselect = true
         };
         dialog.ShowDialog();
@@ -29,12 +29,13 @@ public static class FileManager
 
     public static string BytesToString(long byteCount)
     {
-        string[] suf = { "B", "KB", "MB", "GB", "TB", "PB", "EB" }; //Longs run out around EB
+        string[] suf = ["B", "KB", "MB", "GB", "TB", "PB", "EB"]; //Longs run out around EB
         if (byteCount == 0)
             return "0" + suf[0];
+        
         var bytes = Math.Abs(byteCount);
         var place = Convert.ToInt32(Math.Floor(Math.Log(bytes, 1024)));
         var num = Math.Round(bytes / Math.Pow(1024, place), 1);
-        return (Math.Sign(byteCount) * num) + suf[place];
+        return Math.Sign(byteCount) * num + suf[place];
     }
 }

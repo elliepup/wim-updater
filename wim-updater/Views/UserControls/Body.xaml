@@ -49,13 +49,20 @@
                     Text="Remove"
                     Color="Red" />
             </StackPanel>
-
+            
             <DataGrid Margin="0,5,0,5"
-                     Background="#23272a"
-                     Height="100"
-                     BorderThickness="0"
-                     ItemsSource="{Binding MsuFileCollection}"
-                     SelectedItem="{Binding SelectedMsuFile, Mode=TwoWay}"/>
+                      Background="#23272a"
+                      Height="100"
+                      BorderThickness="0"
+                      ItemsSource="{Binding MsuFileCollection}"
+                      SelectedItem="{Binding SelectedMsuFile, Mode=TwoWay}"
+                      AutoGenerateColumns="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Width="5*" Header="File Path" Binding="{Binding FilePath}"/>
+                    <DataGridTextColumn Width="*" Header="File Size" Binding="{Binding FileSize}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            
             <usercontrols:ButtonDesign 
                 Text="Update"
                 HorizontalAlignment="Left"

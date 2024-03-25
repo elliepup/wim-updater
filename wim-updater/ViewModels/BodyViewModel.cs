@@ -13,9 +13,10 @@ public class BodyViewModel : ViewModel
     public string WimFileName
     {
         get => _wimFileName;
-        set => SetProperty(ref _wimFileName, value);
+        private set => SetProperty(ref _wimFileName, value);
     }
-    private string _wimFileName = "No WIM File Selected"; // Default value, we can change this later
+
+    private string _wimFileName = Resources.MessageNoWimFileSelected;
     
     public MsuFile SelectedMsuFile
     {
@@ -27,7 +28,7 @@ public class BodyViewModel : ViewModel
     public ObservableCollection<MsuFile> MsuFileCollection
     {
         get => _msuFileCollection;
-        set => SetProperty(ref _msuFileCollection, value);
+        private set => SetProperty(ref _msuFileCollection, value);
     }
     private ObservableCollection<MsuFile> _msuFileCollection = [];
 
@@ -76,13 +77,13 @@ public class BodyViewModel : ViewModel
         UpdateWimCommand = new RelayCommand(UpdateWimExecute);
     }
 
-    private void SelectWimFileExecute() => WimFileName = FileManager.SelectFile("WIM Files (*.wim)|*.wim");
+    private void SelectWimFileExecute() => WimFileName = FileManager.SelectFile(Resources.FileFilterWim);
     
-    private void RemoveWimFileExecute() => WimFileName = "No WIM File Selected"; // TODO - use resources
+    private void RemoveWimFileExecute() => WimFileName = Resources.MessageNoWimFileSelected; // TODO - use resources
 
     private void AddMsuFilesExecute()
     {
-        var newFiles = FileManager.SelectFiles("MSU Files (*.msu)|*.msu")
+        var newFiles = FileManager.SelectFiles(Resources.FileFilterMsu)
             .Select(file => new MsuFile 
                 { FilePath = file, FileSize = FileManager.BytesToString(new FileInfo(file).Length)});
         
