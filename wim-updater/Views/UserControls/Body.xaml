@@ -49,6 +49,8 @@
                     Text="Remove"
                     Color="Red" />
             </StackPanel>
+          
+            <!-- TODO: Add a TabView that allow the user to switch between the main DataGrid and another that shows error logs -->
             
             <DataGrid Margin="0,5,0,5"
                       Background="#23272a"
