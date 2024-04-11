@@ -23,30 +23,52 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="30" />
                 </Grid.ColumnDefinitions>
-                <usercontrols:ButtonDesign Text="Browse" />
+                <usercontrols:ButtonDesign 
+                    Text="Browse"
+                    Command="{Binding SelectWimFileCommand, Mode=TwoWay}"/>
                 <Rectangle Grid.Column="1" Fill="#424549" />
                 <usercontrols:TextBlockDesign
                     Grid.Column="1"
                     Margin="5,0,0,0"
-                    Text="{Binding FileName, Mode=OneWay}" />
+                    Text="{Binding WimFileName, Mode=OneWay}" />
                 <usercontrols:ButtonDesign
                     Grid.Column="2"
                     ButtonWidth="30"
                     Text="❌"
+                    Command="{Binding RemoveWimFileCommand}"
                     Color="Red"/>
             </Grid>
             <usercontrols:TextBlockDesign Padding="0,10,0,5"  Text="Select .msu files" />
             <StackPanel Orientation="Horizontal">
-                <usercontrols:ButtonDesign Text="Add" Margin="0,0,5,0"/>
-                <usercontrols:ButtonDesign Text="Remove" Color="Red" />
+                <usercontrols:ButtonDesign 
+                    Command="{Binding AddMsuFilesCommand}"
+                    Text="Add" 
+                    Margin="0,0,5,0"/>
+                <usercontrols:ButtonDesign 
+                    Command="{Binding RemoveMsuFileCommand}"
+                    Text="Remove"
+                    Color="Red" />
             </StackPanel>
-
-            <ListBox Margin="0,5,0,5"
-                     Background="#23272a"
-                     Height="100"
-                     BorderThickness="0"
-                     />
-            <usercontrols:ButtonDesign Text="Update" HorizontalAlignment="Left" />
+          
+            <!-- TODO: Add a TabView that allow the user to switch between the main DataGrid and another that shows error logs -->
+            
+            <DataGrid Margin="0,5,0,5"
+                      Background="#23272a"
+                      Height="100"
+                      BorderThickness="0"
+                      ItemsSource="{Binding MsuFileCollection}"
+                      SelectedItem="{Binding SelectedMsuFile, Mode=TwoWay}"
+                      AutoGenerateColumns="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Width="5*" Header="File Path" Binding="{Binding FilePath}"/>
+                    <DataGridTextColumn Width="*" Header="File Size" Binding="{Binding FileSize}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            
+            <usercontrols:ButtonDesign 
+                Text="Update"
+                HorizontalAlignment="Left"
+                Command="{Binding UpdateWimCommand}"/>
         </StackPanel>
 
 
