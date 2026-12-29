@@ -181,7 +181,7 @@ public sealed partial class UpdateRunner(IImageServicing servicing, string workR
                 servicing.Discard(mountDir);
             }
 
-            Directory.Delete(jobDir, recursive: true);
+            ProtectedFolder.Delete(jobDir);
         }
     }
 
@@ -264,7 +264,7 @@ public sealed partial class UpdateRunner(IImageServicing servicing, string workR
         {
             if (Directory.Exists(path))
             {
-                Directory.Delete(path, recursive: true);
+                ProtectedFolder.Delete(path);
             }
             else
             {
