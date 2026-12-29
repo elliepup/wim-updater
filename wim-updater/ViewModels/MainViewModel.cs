@@ -9,7 +9,7 @@ using wim_updater.Services;
 
 namespace wim_updater.ViewModels;
 
-public enum Screen { Setup, Running, Finished }
+public enum Screen { Setup, Finding, Running, Finished }
 
 public partial class MainViewModel : ObservableObject
 {
@@ -21,11 +21,12 @@ public partial class MainViewModel : ObservableObject
     private CancellationTokenSource? _cancellation;
     private string? _confirmedOverwrite;
 
-    public MainViewModel(IImageServicing servicing, string dataDirectory)
+    public MainViewModel(IImageServicing servicing, IUpdateCatalog catalog, string dataDirectory)
     {
         _servicing = servicing;
         _runner = new UpdateRunner(servicing, Path.Combine(dataDirectory, "work"));
         _logDirectory = Path.Combine(dataDirectory, "logs");
+        Finder = new FindUpdatesViewModel(catalog, Path.Combine(dataDirectory, "downloads"), FinishFinding);
         _clock.Tick += (_, _) => OnPropertyChanged(nameof(Elapsed));
         Updates.CollectionChanged += (_, _) =>
         {
@@ -35,6 +36,7 @@ public partial class MainViewModel : ObservableObject
         HasLeftovers = _runner.FindLeftovers().Count > 0;
     }
 
+    public FindUpdatesViewModel Finder { get; }
     public ObservableCollection<UpdateFile> Updates { get; } = [];
     public ObservableCollection<ImageEdition> Editions { get; } = [];
     public ObservableCollection<StepViewModel> Steps { get; } = [];
@@ -53,7 +55,9 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private bool _isCleaningLeftovers;
     [ObservableProperty] private string? _leftoverError;
 
-    [ObservableProperty] private Screen _screen;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsRunScreen))]
+    private Screen _screen;
     [ObservableProperty] private double _stepProgress;
     [ObservableProperty] private string _runTitle = "";
     [ObservableProperty] private string _runMessage = "";
@@ -61,6 +65,7 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private bool _isCancelling;
     [ObservableProperty] private UpdateStatus? _outcome;
 
+    public bool IsRunScreen => Screen is Screen.Running or Screen.Finished;
     public bool HasImage => WimPath is not null;
     public bool HasUpdates => Updates.Count > 0;
     public string WimFileName => Path.GetFileName(WimPath) ?? "";
@@ -91,6 +96,7 @@ public partial class MainViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(StartHint));
         StartCommand.NotifyCanExecuteChanged();
+        FindUpdatesCommand.NotifyCanExecuteChanged();
         ChooseWimCommand.NotifyCanExecuteChanged();
         RemoveLeftoversCommand.NotifyCanExecuteChanged();
     }
@@ -135,17 +141,34 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
+    private bool CanFindUpdates => IsIdle && SelectedEdition is not null;
+
+    [RelayCommand(CanExecute = nameof(CanFindUpdates))]
+    private void FindUpdates()
+    {
+        Screen = Screen.Finding;
+        Finder.Open(SelectedEdition!);
+    }
+
+    private void FinishFinding(IReadOnlyList<UpdateFile> files)
+    {
+        AddUpdates(files);
+        Screen = Screen.Setup;
+    }
+
     [RelayCommand]
     private void ChooseUpdates() => AddUpdates(FileManager.SelectFiles(Resources.FileFilterMsu));
 
-    public void AddUpdates(IEnumerable<string> paths)
+    public void AddUpdates(IEnumerable<string> paths) => AddUpdates(paths.Select(UpdateFile.FromPath).ToList());
+
+    private void AddUpdates(IReadOnlyList<UpdateFile> files)
     {
-        var added = paths
-            .Where(path => !Updates.Any(u => string.Equals(u.Path, path, StringComparison.OrdinalIgnoreCase)))
-            .OrderBy(path => UpdateFile.KbNumber(path) ?? int.MaxValue);
-        foreach (var path in added.ToList())
+        var added = files
+            .Where(file => !Updates.Any(u => string.Equals(u.Path, file.Path, StringComparison.OrdinalIgnoreCase)))
+            .OrderBy(file => UpdateFile.KbNumber(file.Path) ?? int.MaxValue);
+        foreach (var file in added.ToList())
         {
-            Updates.Add(UpdateFile.FromPath(path));
+            Updates.Add(file);
         }
     }
 

@@ -51,7 +51,7 @@
                         </StackPanel>
                     </DockPanel>
                     <ComboBox Margin="0,14,0,0" ItemsSource="{Binding Editions}" SelectedItem="{Binding SelectedEdition}"
-                              AutomationProperties.Name="Edition"
+                              AutomationProperties.Name="Edition" Tag="Choose an edition"
                               Visibility="{Binding ImageError, Converter={StaticResource HiddenWhen}}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
@@ -72,22 +72,26 @@
         <!-- Updates -->
         <DockPanel Grid.Row="2" Margin="0,24,0,0">
             <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10" MinHeight="34">
-                <Button DockPanel.Dock="Right" Content="Add updates" Command="{Binding ChooseUpdatesCommand}"
-                        Visibility="{Binding HasUpdates, Converter={StaticResource VisibleWhen}}" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Visibility="{Binding HasUpdates, Converter={StaticResource VisibleWhen}}">
+                    <Button Content="Find updates" Command="{Binding FindUpdatesCommand}" />
+                    <Button Content="Add files" Command="{Binding ChooseUpdatesCommand}" Margin="8,0,0,0" />
+                </StackPanel>
                 <TextBlock Text="Updates" Style="{StaticResource Heading}" VerticalAlignment="Center" />
                 <TextBlock Text="Installed from top to bottom" Style="{StaticResource Secondary}" Margin="10,1,0,0" VerticalAlignment="Center"
                            Visibility="{Binding HasUpdates, Converter={StaticResource VisibleWhen}}" />
             </DockPanel>
             <Grid>
-                <Button Style="{StaticResource EmptyState}" Command="{Binding ChooseUpdatesCommand}"
-                        AutomationProperties.Name="Add updates"
-                        Visibility="{Binding HasUpdates, Converter={StaticResource HiddenWhen}}">
-                    <StackPanel>
-                        <TextBlock Text="Add updates" Style="{StaticResource Heading}" HorizontalAlignment="Center" />
-                        <TextBlock Text=".msu or .cab files from the Microsoft Update Catalog"
+                <Border Style="{StaticResource Card}" Visibility="{Binding HasUpdates, Converter={StaticResource HiddenWhen}}">
+                    <StackPanel VerticalAlignment="Center" Margin="20">
+                        <TextBlock Text="No updates yet" Style="{StaticResource Heading}" HorizontalAlignment="Center" />
+                        <TextBlock Text="Find the latest for your image, or add .msu and .cab files you already have"
                                    Style="{StaticResource Secondary}" Margin="0,4,0,0" TextWrapping="Wrap" TextAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+                            <Button Content="Find updates" Command="{Binding FindUpdatesCommand}" />
+                            <Button Content="Add files" Command="{Binding ChooseUpdatesCommand}" Margin="8,0,0,0" />
+                        </StackPanel>
                     </StackPanel>
-                </Button>
+                </Border>
                 <Border Style="{StaticResource Card}" VerticalAlignment="Top" Padding="0,4"
                         Visibility="{Binding HasUpdates, Converter={StaticResource VisibleWhen}}">
                     <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
@@ -107,6 +111,7 @@
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="{Binding Title}" FontSize="13" Foreground="{StaticResource TextPrimary}" TextTrimming="CharacterEllipsis" />
                                             <TextBlock Text="{Binding FileName}" ToolTip="{Binding Path}" Style="{StaticResource Secondary}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Note}" Style="{StaticResource Secondary}" Visibility="{Binding Note, Converter={StaticResource VisibleWhen}}" />
                                         </StackPanel>
                                     </DockPanel>
                                 </DataTemplate>

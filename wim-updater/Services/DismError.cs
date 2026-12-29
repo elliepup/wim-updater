@@ -19,7 +19,7 @@ public static class DismError
         {
             0x800F081E => "This update doesn't apply to the image. Check that it matches the image's Windows version and architecture.",
             0x800F0823 => "This update needs a newer servicing stack or an earlier update. Add the prerequisite and place it first.",
-            0x800F0838 => "An earlier checkpoint update is probably missing. The Update Catalog download usually includes it; add every file it lists.",
+            0x800F0838 => "An earlier checkpoint update is probably missing. Download every file the Update Catalog lists for this update, and keep them in the same folder.",
             0x800F0806 => "The image has pending operations that only finish when Windows starts.",
             0x80070070 => "There isn't enough free disk space.",
             0x800702E4 => "DISM needs administrator rights. Restart the app as an administrator.",

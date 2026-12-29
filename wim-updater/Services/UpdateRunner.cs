@@ -29,7 +29,7 @@ public interface IUpdateReporter
 /// Updates one edition of a WIM. All work happens on a private copy, and the result only appears
 /// at the output path once everything has succeeded, so the source is never written to.
 /// </summary>
-public sealed partial class UpdateRunner(IImageServicing servicing, string workRoot, long workspaceBytes = 10L << 30)
+public sealed partial class UpdateRunner(IImageServicing servicing, string workRoot, long workspaceBytes = 20L << 30)
 {
     public static IReadOnlyList<string> PlanSteps(UpdateRequest request) =>
     [
@@ -88,7 +88,7 @@ public sealed partial class UpdateRunner(IImageServicing servicing, string workR
                     if (after.SetEquals(installed))
                     {
                         throw new InvalidOperationException(
-                            "DISM didn't install this update. It's either already in the image, or for a different Windows version or architecture.");
+                            "DISM didn't install this update. It's either already in the image, or for a different Windows version or architecture. Prerequisite files don't need their own entry; keep them in the same folder as the main update.");
                     }
 
                     installed = after;

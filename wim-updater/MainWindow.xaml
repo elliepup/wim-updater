@@ -43,8 +43,9 @@
         <Grid>
             <views:SetupView t:Motion.EnterFrom="8"
                 Visibility="{Binding Screen, Converter={StaticResource VisibleWhen}, ConverterParameter={x:Static vm:Screen.Setup}}" />
-            <views:RunView t:Motion.EnterFrom="8"
-                Visibility="{Binding Screen, Converter={StaticResource HiddenWhen}, ConverterParameter={x:Static vm:Screen.Setup}}" />
+            <views:FindUpdatesView DataContext="{Binding Finder}" t:Motion.EnterFrom="8"
+                Visibility="{Binding DataContext.Screen, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource VisibleWhen}, ConverterParameter={x:Static vm:Screen.Finding}}" />
+            <views:RunView t:Motion.EnterFrom="8" Visibility="{Binding IsRunScreen, Converter={StaticResource VisibleWhen}}" />
         </Grid>
     </DockPanel>
 </Window>

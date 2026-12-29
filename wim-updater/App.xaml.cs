@@ -24,6 +24,6 @@ public partial class App : Application
 
         var dataDirectory = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "WimUpdater");
-        new MainWindow(new MainViewModel(new DismImageServicing(), dataDirectory)).Show();
+        new MainWindow(new MainViewModel(new DismImageServicing(), new UpdateCatalog(), dataDirectory)).Show();
     }
 }

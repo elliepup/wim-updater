@@ -21,6 +21,7 @@
     <FontFamily x:Key="TextFont">Segoe UI Variable Text, Segoe UI</FontFamily>
     <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
+    <t:Not x:Key="Not" />
     <t:VisibleWhen x:Key="VisibleWhen" />
     <t:VisibleWhen x:Key="HiddenWhen" Invert="True" />
 
@@ -196,6 +197,9 @@
                         <ContentPresenter Margin="10,0,0,0" />
                     </StackPanel>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45" />
+                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AccentText}" />
                         </Trigger>
@@ -260,14 +264,14 @@
                         <ContentPresenter Margin="12,0,34,0" VerticalAlignment="Center" IsHitTestVisible="False"
                                           Content="{TemplateBinding SelectionBoxItem}"
                                           ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" />
-                        <TextBlock x:Name="Placeholder" Text="Choose an edition" Margin="12,0" VerticalAlignment="Center"
+                        <TextBlock x:Name="Placeholder" Text="{TemplateBinding Tag}" Margin="12,0" VerticalAlignment="Center"
                                    IsHitTestVisible="False" Foreground="{StaticResource TextSecondary}" Visibility="Collapsed" />
                         <Popup x:Name="PART_Popup" AllowsTransparency="True" Placement="Bottom" VerticalOffset="4" Focusable="False"
                                IsOpen="{TemplateBinding IsDropDownOpen}">
                             <Border Background="{StaticResource Raised}" BorderBrush="{StaticResource ControlLine}" BorderThickness="1"
                                     CornerRadius="8" Padding="4" MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                     MinWidth="{TemplateBinding ActualWidth}" t:Motion.EnterFrom="-4">
-                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" Foreground="{StaticResource TextPrimary}">
                                     <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
                                 </ScrollViewer>
                             </Border>

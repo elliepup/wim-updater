@@ -5,6 +5,9 @@ namespace wim_updater.Models;
 
 public sealed partial record UpdateFile(string Path, string Size)
 {
+    /// <summary>Extra detail for the list, such as bundled prerequisites.</summary>
+    public string? Note { get; init; }
+
     public string Title => TitleFor(Path);
     public string FileName => System.IO.Path.GetFileName(Path);
 
