@@ -12,6 +12,10 @@ Installs Windows updates into a WIM file, so new machines start out patched. It 
 - Free space on the system drive equal to the size of your WIM plus 20 GB, and about 5 GB more for each cumulative update you download.
 - A `.wim` file. ISO and ESD files aren't supported, but you can use the `install.wim` from inside an ISO.
 
+## Get it
+
+Download `wim-updater.exe` from the **Releases** page and run it. There's nothing to install. The app isn't signed, so Windows may show a SmartScreen warning.
+
 ## How to use it
 
 ### 1. Choose an image
@@ -73,16 +77,6 @@ For anything else, select **Open logs** after a run to see DISM's own log.
 
 Logs, downloads and working files are in `C:\ProgramData\WimUpdater`. Downloads are kept for reuse, so clear out the `downloads` folder now and then.
 
-## Share it with other people
-
-This builds a single `wim-updater.exe` that runs without installing .NET:
-
-```powershell
-dotnet publish wim-updater -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
-```
-
-The app isn't signed, so Windows may show a SmartScreen warning.
-
 ## Development
 
 Requires the .NET 10 SDK or later. Run the app from an administrator terminal.
@@ -95,3 +89,16 @@ dotnet test
 - The tests use a stand-in for DISM, so they don't need administrator rights or a WIM. After changing `DismImageServicing`, run a real image through the app too.
 - When a new Windows version ships, add it to `WindowsRelease.All` so **Find updates** recognises it.
 - The Update Catalog has no API, so `UpdateCatalog` reads its web pages. If Microsoft changes them, that's the file to fix.
+
+### Releasing
+
+Push a version tag on `master`. GitHub Actions runs the tests, builds a single `wim-updater.exe` that doesn't need .NET installed, and publishes it as a release.
+
+```powershell
+git switch master
+git pull
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+Tags with a suffix, such as `v1.1.0-beta.1`, are published as prereleases.
