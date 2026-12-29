@@ -1,12 +1,29 @@
-﻿using System.Windows;
+using System.IO;
+using System.Windows;
+using wim_updater.Services;
+using wim_updater.ViewModels;
 
 namespace wim_updater;
 
-/// <summary>
-/// Interaction logic for App.xaml
-/// </summary>
 public partial class App : Application
 {
-    // TODO
-}
+    private Mutex? _instance;
 
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+
+        // A second instance would mistake the first one's live mount for a leftover.
+        _instance = new Mutex(true, @"Global\WimUpdater", out var isFirst);
+        if (!isFirst)
+        {
+            MessageBox.Show("WIM Updater is already running on this computer.", "WIM Updater");
+            Shutdown();
+            return;
+        }
+
+        var dataDirectory = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "WimUpdater");
+        new MainWindow(new MainViewModel(new DismImageServicing(), dataDirectory)).Show();
+    }
+}

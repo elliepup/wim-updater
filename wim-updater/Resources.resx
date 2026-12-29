@@ -102,15 +102,15 @@
 		<value>WIM Files (*.wim)|*.wim</value>
 	</data>
 	<data name="FileFilterMsu" xml:space="preserve">
-		<value>MSU Files (*.msu)|*.msu</value>
+		<value>Windows updates (*.msu;*.cab)|*.msu;*.cab</value>
 	</data>
-	<data name="MessageNoWimFileSelected" xml:space="preserve">
-		<value>No WIM File Selected</value>
+	<data name="MessageFileSaveAs" xml:space="preserve">
+		<value>Save the updated WIM as</value>
 	</data>
 	<data name="MessageFileSelectOneFile" xml:space="preserve">
-		<value>Select one file</value>
+		<value>Choose a WIM file</value>
 	</data>
 	<data name="MessageFileSelectManyFiles" xml:space="preserve">
-		<value>Select as many files as you want</value>
+		<value>Add updates</value>
 	</data>
 </root>
