@@ -1,24 +1,70 @@
-﻿<Window
+<Window
     x:Class="wim_updater.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:body="clr-namespace:wim_updater.Views.UserControls"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:header="clr-namespace:wim_updater.Views.UserControls"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Width="500"
-    Height="300"
-    MinWidth="500"
-    MinHeight="300"
-    MaxWidth="700"
-    MaxHeight="400"
-    AllowsTransparency="True"
-    Background=" #2c2f33"
-    ResizeMode="CanResizeWithGrip"
-    WindowStyle="None"
-    mc:Ignorable="d">
-    <StackPanel>
-        <header:Header />
-        <body:Body />
-    </StackPanel>
+    xmlns:t="clr-namespace:wim_updater.Themes"
+    xmlns:views="clr-namespace:wim_updater.Views"
+    xmlns:vm="clr-namespace:wim_updater.ViewModels"
+    Title="WIM Updater"
+    Width="760"
+    Height="740"
+    MinWidth="600"
+    MinHeight="640"
+    Background="{StaticResource Background}"
+    FontFamily="{StaticResource TextFont}"
+    TextOptions.TextFormattingMode="Display"
+    UseLayoutRounding="True"
+    WindowStartupLocation="CenterScreen">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <!-- Progress shows on the taskbar too, since runs are long enough to go and do something else. -->
+    <Window.TaskbarItemInfo>
+        <TaskbarItemInfo ProgressState="{Binding TaskbarState}" ProgressValue="{Binding OverallProgress}" />
+    </Window.TaskbarItemInfo>
+
+    <DockPanel>
+        <DockPanel.Style>
+            <Style TargetType="DockPanel">
+                <Style.Triggers>
+                    <!-- A maximised window extends past the screen by the resize border. -->
+                    <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                        <Setter Property="Margin" Value="7" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </DockPanel.Style>
+
+        <Grid DockPanel.Dock="Top" Height="40">
+            <StackPanel Orientation="Horizontal" Margin="16,0,0,0">
+                <Image Source="{StaticResource Logo}" Width="18" Height="18" VerticalAlignment="Center" />
+                <TextBlock Text="WIM Updater" Style="{StaticResource Secondary}" Margin="10,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="&#xE921;" Style="{StaticResource CaptionButton}" Click="Minimize_Click" AutomationProperties.Name="Minimize" />
+                <Button Click="Maximize_Click" AutomationProperties.Name="Maximize or restore">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+                            <Setter Property="Content" Value="&#xE922;" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                                    <Setter Property="Content" Value="&#xE923;" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+                <Button Content="&#xE8BB;" Style="{StaticResource CloseButton}" Click="Close_Click" AutomationProperties.Name="Close" />
+            </StackPanel>
+        </Grid>
+
+        <Grid>
+            <views:SetupView t:Motion.EnterFrom="8"
+                Visibility="{Binding Screen, Converter={StaticResource VisibleWhen}, ConverterParameter={x:Static vm:Screen.Setup}}" />
+            <views:FindUpdatesView DataContext="{Binding Finder}" t:Motion.EnterFrom="8"
+                Visibility="{Binding DataContext.Screen, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource VisibleWhen}, ConverterParameter={x:Static vm:Screen.Finding}}" />
+            <views:RunView t:Motion.EnterFrom="8" Visibility="{Binding IsRunScreen, Converter={StaticResource VisibleWhen}}" />
+        </Grid>
+    </DockPanel>
 </Window>

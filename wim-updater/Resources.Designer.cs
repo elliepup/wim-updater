@@ -60,7 +60,7 @@ namespace wim_updater {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to MSU Files (*.msu)|*.msu.
+        ///   Looks up a localized string similar to Windows updates (*.msu;*.cab)|*.msu;*.cab.
         /// </summary>
         internal static string FileFilterMsu {
             get {
@@ -78,7 +78,7 @@ namespace wim_updater {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select as many files as you want.
+        ///   Looks up a localized string similar to Add updates.
         /// </summary>
         internal static string MessageFileSelectManyFiles {
             get {
@@ -87,7 +87,7 @@ namespace wim_updater {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select one file.
+        ///   Looks up a localized string similar to Choose a WIM file.
         /// </summary>
         internal static string MessageFileSelectOneFile {
             get {
@@ -96,11 +96,11 @@ namespace wim_updater {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No WIM File Selected.
+        ///   Looks up a localized string similar to Save the updated WIM as.
         /// </summary>
-        internal static string MessageNoWimFileSelected {
+        internal static string MessageFileSaveAs {
             get {
-                return ResourceManager.GetString("MessageNoWimFileSelected", resourceCulture);
+                return ResourceManager.GetString("MessageFileSaveAs", resourceCulture);
             }
         }
     }
