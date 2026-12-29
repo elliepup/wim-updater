@@ -5,7 +5,7 @@
     xmlns:s="clr-namespace:wim_updater.Services"
     xmlns:t="clr-namespace:wim_updater.Themes"
     xmlns:vm="clr-namespace:wim_updater.ViewModels">
-    <Grid Margin="24,8,24,24">
+    <Grid Margin="0,8,0,0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -13,7 +13,7 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <DockPanel>
+        <DockPanel Margin="24,0">
             <TextBlock DockPanel.Dock="Right" Text="{Binding Elapsed}" Style="{StaticResource Secondary}" FontSize="13"
                        Typography.NumeralAlignment="Tabular" Margin="16,8,0,0" AutomationProperties.Name="Time elapsed" ToolTip="Time elapsed" />
             <StackPanel>
@@ -37,7 +37,7 @@
         </DockPanel>
 
         <!-- Hidden rather than collapsed, so the list below doesn't jump when the run ends. -->
-        <Border Grid.Row="1" Height="4" Margin="0,18,0,0" Background="{StaticResource Raised}">
+        <Border Grid.Row="1" Height="4" Margin="24,18,24,0" Background="{StaticResource Raised}">
             <Border.Style>
                 <Style TargetType="Border">
                     <Style.Triggers>
@@ -50,7 +50,7 @@
             <Rectangle Fill="{StaticResource Accent}" t:Motion.Fraction="{Binding StepProgress}" />
         </Border>
 
-        <Border Grid.Row="2" Style="{StaticResource Card}" VerticalAlignment="Top" Padding="0,8" Margin="0,18,0,0">
+        <Border Grid.Row="2" Style="{StaticResource Card}" VerticalAlignment="Top" Padding="0,8" Margin="24,18,24,20">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <ItemsControl ItemsSource="{Binding Steps}" Focusable="False">
                     <ItemsControl.ItemTemplate>
@@ -63,6 +63,8 @@
                                           Stroke="{StaticResource AccentText}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                                           Data="M 8,1 A 7,7 0 1 1 1,8" />
                                 </Grid>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Timing}" Style="{StaticResource Secondary}"
+                                           Typography.NumeralAlignment="Tabular" Margin="16,1,0,0" />
                                 <StackPanel>
                                     <TextBlock x:Name="StepTitle" Text="{Binding Title}" FontSize="13" Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis" />
                                     <TextBlock Text="{Binding Detail}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,2,0,0"
@@ -104,18 +106,20 @@
             </ScrollViewer>
         </Border>
 
-        <Grid Grid.Row="3" Margin="0,24,0,0">
-            <DockPanel Visibility="{Binding Screen, Converter={StaticResource VisibleWhen}, ConverterParameter={x:Static vm:Screen.Running}}">
-                <Button DockPanel.Dock="Right" Content="Cancel" Command="{Binding CancelCommand}" Height="38" Margin="16,0,0,0" />
-                <TextBlock Text="Your computer will stay awake until this finishes." Style="{StaticResource Secondary}" VerticalAlignment="Center" TextWrapping="Wrap" />
-            </DockPanel>
-            <DockPanel LastChildFill="False" t:Motion.EnterFrom="4"
-                       Visibility="{Binding Screen, Converter={StaticResource VisibleWhen}, ConverterParameter={x:Static vm:Screen.Finished}}">
-                <Button DockPanel.Dock="Left" Content="Open logs" Command="{Binding ShowLogsCommand}" Height="38" />
-                <Button DockPanel.Dock="Right" Content="Show in folder" Style="{StaticResource PrimaryButton}" Command="{Binding ShowOutputCommand}" Height="38" Margin="8,0,0,0"
-                        Visibility="{Binding Outcome, Converter={StaticResource VisibleWhen}, ConverterParameter={x:Static s:UpdateStatus.Succeeded}}" />
-                <Button DockPanel.Dock="Right" Content="Back" Command="{Binding BackToSetupCommand}" Height="38" />
-            </DockPanel>
-        </Grid>
+        <Border Grid.Row="3" Style="{StaticResource ActionBar}">
+            <Grid>
+                <DockPanel Visibility="{Binding Screen, Converter={StaticResource VisibleWhen}, ConverterParameter={x:Static vm:Screen.Running}}">
+                    <Button DockPanel.Dock="Right" Content="Cancel" Command="{Binding CancelCommand}" Height="38" Margin="16,0,0,0" />
+                    <TextBlock Text="Your computer will stay awake until this finishes." Style="{StaticResource Secondary}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                </DockPanel>
+                <DockPanel LastChildFill="False" t:Motion.EnterFrom="4"
+                           Visibility="{Binding Screen, Converter={StaticResource VisibleWhen}, ConverterParameter={x:Static vm:Screen.Finished}}">
+                    <Button DockPanel.Dock="Left" Content="Open logs" Command="{Binding ShowLogsCommand}" Height="38" />
+                    <Button DockPanel.Dock="Right" Content="Show in folder" Style="{StaticResource PrimaryButton}" Command="{Binding ShowOutputCommand}" Height="38" Margin="8,0,0,0"
+                            Visibility="{Binding Outcome, Converter={StaticResource VisibleWhen}, ConverterParameter={x:Static s:UpdateStatus.Succeeded}}" />
+                    <Button DockPanel.Dock="Right" Content="Back" Command="{Binding BackToSetupCommand}" Height="38" />
+                </DockPanel>
+            </Grid>
+        </Border>
     </Grid>
 </UserControl>

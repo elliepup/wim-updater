@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
+using System.Windows.Shell;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -31,6 +32,9 @@ public partial class MainViewModel : ObservableObject
         Updates.CollectionChanged += (_, _) =>
         {
             OnPropertyChanged(nameof(HasUpdates));
+            OnPropertyChanged(nameof(CanReorder));
+            MoveUpCommand.NotifyCanExecuteChanged();
+            MoveDownCommand.NotifyCanExecuteChanged();
             RefreshReadiness();
         };
         HasLeftovers = _runner.FindLeftovers().Count > 0;
@@ -56,21 +60,38 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private string? _leftoverError;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsRunScreen))]
+    [NotifyPropertyChangedFor(nameof(IsRunScreen), nameof(TaskbarState), nameof(OverallProgress))]
     private Screen _screen;
-    [ObservableProperty] private double _stepProgress;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(OverallProgress))]
+    private double _stepProgress;
     [ObservableProperty] private string _runTitle = "";
     [ObservableProperty] private string _runMessage = "";
     [ObservableProperty] private bool _canCancel;
     [ObservableProperty] private bool _isCancelling;
-    [ObservableProperty] private UpdateStatus? _outcome;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TaskbarState), nameof(OverallProgress))]
+    private UpdateStatus? _outcome;
 
     public bool IsRunScreen => Screen is Screen.Running or Screen.Finished;
+    /// <summary>Counts every step equally, which is rough but always moves forward.</summary>
+    public double OverallProgress => Screen == Screen.Finished ? 1
+        : Steps.Count == 0 ? 0
+        : (Steps.Count(step => step.State is StepState.Done or StepState.Warning) + StepProgress) / Steps.Count;
+
+    public TaskbarItemProgressState TaskbarState => (Screen, Outcome) switch
+    {
+        (Screen.Running, _) or (Screen.Finished, UpdateStatus.Succeeded) => TaskbarItemProgressState.Normal,
+        (Screen.Finished, UpdateStatus.Failed) => TaskbarItemProgressState.Error,
+        _ => TaskbarItemProgressState.None
+    };
+
     public bool HasImage => WimPath is not null;
     public bool HasUpdates => Updates.Count > 0;
     public string WimFileName => Path.GetFileName(WimPath) ?? "";
     public string WimFolder => Path.GetDirectoryName(WimPath) ?? "";
-    public string Elapsed => _elapsed.Elapsed.ToString(_elapsed.Elapsed.TotalHours >= 1 ? @"h\:mm\:ss" : @"m\:ss");
+    public string Elapsed => StepViewModel.Format(_elapsed.Elapsed);
+    public bool CanReorder => Updates.Count > 1;
 
     /// <summary>Says what's missing, so a disabled Start button is never a mystery.</summary>
     public string StartHint =>
@@ -175,20 +196,20 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private void RemoveUpdate(UpdateFile update) => Updates.Remove(update);
 
-    [RelayCommand]
+    private bool CanMoveUp(UpdateFile? update) => update is not null && Updates.IndexOf(update) > 0;
+
+    private bool CanMoveDown(UpdateFile? update) => update is not null && Updates.IndexOf(update) is >= 0 and var i && i < Updates.Count - 1;
+
+    [RelayCommand(CanExecute = nameof(CanMoveUp))]
     private void MoveUp(UpdateFile update) => Move(update, -1);
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanMoveDown))]
     private void MoveDown(UpdateFile update) => Move(update, 1);
 
     private void Move(UpdateFile update, int offset)
     {
         var from = Updates.IndexOf(update);
-        var to = from + offset;
-        if (from >= 0 && to >= 0 && to < Updates.Count)
-        {
-            Updates.Move(from, to);
-        }
+        Updates.Move(from, from + offset);
     }
 
     [RelayCommand]
@@ -308,15 +329,16 @@ public partial class MainViewModel : ObservableObject
     {
         private int _lastPercent = -1;
 
-        public void StepChanged(int step, StepState state, string? detail) => dispatcher.BeginInvoke(() =>
+        public void StepChanged(int step, StepState state, string? detail)
         {
-            owner.Steps[step].State = state;
-            owner.Steps[step].Detail = detail;
-            if (state == StepState.Active)
+            _lastPercent = -1;
+            dispatcher.BeginInvoke(() =>
             {
+                owner.Steps[step].State = state;
+                owner.Steps[step].Detail = detail;
                 owner.StepProgress = 0;
-            }
-        });
+            });
+        }
 
         public void Progress(int step, double fraction)
         {
@@ -324,7 +346,11 @@ public partial class MainViewModel : ObservableObject
             if (percent != _lastPercent)
             {
                 _lastPercent = percent;
-                dispatcher.BeginInvoke(() => owner.StepProgress = fraction);
+                dispatcher.BeginInvoke(() =>
+                {
+                    owner.StepProgress = fraction;
+                    owner.Steps[step].Timing = $"{percent}%";
+                });
             }
         }
 

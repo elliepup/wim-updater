@@ -32,6 +32,7 @@ public sealed class FindUpdatesTests : IDisposable
         Assert.Equal("25H2", finder.SelectedRelease?.Version);
         Assert.Equal(["KB5143899", "KB5137282"], Selected(finder));
         Assert.DoesNotContain(finder.Items, item => item.Update.IsPreview);
+        Assert.All(finder.Items, item => Assert.Contains("x64", item.Details));
 
         finder.ShowPreviews = true;
         Assert.Contains(finder.Items, item => item.Update.IsPreview);

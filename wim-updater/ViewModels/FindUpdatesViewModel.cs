@@ -8,18 +8,20 @@ using wim_updater.Services;
 
 namespace wim_updater.ViewModels;
 
-public partial class CatalogItemViewModel(CatalogUpdate update, bool isInImage) : ObservableObject
+public partial class CatalogItemViewModel(CatalogUpdate update, string architecture, bool isInImage, bool isFirstOfKind) : ObservableObject
 {
     public CatalogUpdate Update { get; } = update;
     public bool IsInImage { get; } = isInImage;
 
-    public string Title =>
-        (Update.Kind == UpdateKind.DotNet ? ".NET Framework update" : "Windows cumulative update") +
-        (Update.IsPreview ? " (preview)" : "");
+    /// <summary>Set on the first update of each kind, which carries the group's heading.</summary>
+    public string? Heading { get; } = !isFirstOfKind ? null
+        : update.Kind == UpdateKind.DotNet ? ".NET Framework" : "Windows cumulative update";
 
-    public string Details =>
-        $"{Update.Kb} · {Update.Released:MMM d, yyyy} · {FileManager.BytesToString(Update.Bytes)}" +
-        (IsInImage ? " · Already in this image" : "");
+    public string Title => Update.Kb;
+    public string Details => $"{Update.Released:MMMM d, yyyy} · {architecture}";
+    public string Size => FileManager.BytesToString(Update.Bytes);
+    public string? Tag => IsInImage ? "Already in this image" : Update.IsPreview ? "Preview" : null;
+    public string AccessibleName => $"{Title}, {Details}, {Size}, {Tag}";
 
     [ObservableProperty] private bool _isSelected;
 }
@@ -230,7 +232,7 @@ public partial class FindUpdatesViewModel(
             var items = _found
                 .Where(update => update.Kind == kind && (ShowPreviews || !update.IsPreview))
                 .Take(4)
-                .Select(update => new CatalogItemViewModel(update, IsInImage(update)))
+                .Select((update, i) => new CatalogItemViewModel(update, _architecture, IsInImage(update), i == 0))
                 .ToList();
 
             // Cumulative updates replace each other, so the newest regular one is all most images need.

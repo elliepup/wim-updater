@@ -7,9 +7,9 @@
     xmlns:vm="clr-namespace:wim_updater.ViewModels"
     Title="WIM Updater"
     Width="760"
-    Height="720"
+    Height="740"
     MinWidth="600"
-    MinHeight="600"
+    MinHeight="640"
     Background="{StaticResource Background}"
     FontFamily="{StaticResource TextFont}"
     TextOptions.TextFormattingMode="Display"
@@ -18,6 +18,11 @@
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="40" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
+
+    <!-- Progress shows on the taskbar too, since runs are long enough to go and do something else. -->
+    <Window.TaskbarItemInfo>
+        <TaskbarItemInfo ProgressState="{Binding TaskbarState}" ProgressValue="{Binding OverallProgress}" />
+    </Window.TaskbarItemInfo>
 
     <DockPanel>
         <DockPanel.Style>
@@ -32,10 +37,24 @@
         </DockPanel.Style>
 
         <Grid DockPanel.Dock="Top" Height="40">
-            <TextBlock Text="WIM Updater" Style="{StaticResource Secondary}" Margin="24,0,0,0" VerticalAlignment="Center" />
+            <StackPanel Orientation="Horizontal" Margin="16,0,0,0">
+                <Image Source="{StaticResource Logo}" Width="18" Height="18" VerticalAlignment="Center" />
+                <TextBlock Text="WIM Updater" Style="{StaticResource Secondary}" Margin="10,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Content="&#xE921;" Style="{StaticResource CaptionButton}" Click="Minimize_Click" AutomationProperties.Name="Minimize" />
-                <Button Content="&#xE922;" Style="{StaticResource CaptionButton}" Click="Maximize_Click" AutomationProperties.Name="Maximize or restore" />
+                <Button Click="Maximize_Click" AutomationProperties.Name="Maximize or restore">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource CaptionButton}">
+                            <Setter Property="Content" Value="&#xE922;" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding WindowState, RelativeSource={RelativeSource AncestorType=Window}}" Value="Maximized">
+                                    <Setter Property="Content" Value="&#xE923;" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button Content="&#xE8BB;" Style="{StaticResource CloseButton}" Click="Close_Click" AutomationProperties.Name="Close" />
             </StackPanel>
         </Grid>

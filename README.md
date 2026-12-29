@@ -1,3 +1,5 @@
+<img src="wim-updater/Assets/logo.svg" width="72" alt="">
+
 # WIM Updater
 
 Installs Windows updates into a WIM file, so new machines start out patched.

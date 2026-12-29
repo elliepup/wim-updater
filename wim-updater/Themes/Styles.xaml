@@ -61,6 +61,19 @@
         <Setter Property="CornerRadius" Value="8" />
     </Style>
 
+    <Style x:Key="Divider" TargetType="Border">
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Background" Value="{StaticResource Line}" />
+    </Style>
+
+    <!-- Full-width action bar at the bottom of every screen -->
+    <Style x:Key="ActionBar" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="Padding" Value="24,14" />
+    </Style>
+
     <!-- Buttons -->
     <Style x:Key="ButtonBase" TargetType="Button">
         <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
@@ -184,18 +197,21 @@
     <Style TargetType="CheckBox">
         <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
         <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="0" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBox">
-                    <StackPanel Orientation="Horizontal" Background="Transparent">
-                        <Border x:Name="Box" Width="18" Height="18" CornerRadius="4" VerticalAlignment="Top" Margin="0,1,0,0"
+                    <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                    <DockPanel>
+                        <Border x:Name="Box" DockPanel.Dock="Left" Width="18" Height="18" CornerRadius="4" VerticalAlignment="Top" Margin="0,1,0,0"
                                 BorderThickness="1" BorderBrush="{StaticResource ControlLine}" Background="{StaticResource Surface}">
                             <TextBlock x:Name="Mark" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="12"
                                        Foreground="White" Visibility="Hidden" />
                         </Border>
-                        <ContentPresenter Margin="10,0,0,0" />
-                    </StackPanel>
+                        <ContentPresenter Margin="12,0,0,0" />
+                    </DockPanel>
+                    </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.45" />
